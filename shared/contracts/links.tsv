@@ -1,0 +1,46 @@
+# ASCII, UTF-8. All IDs are synthetic. Fields are separated with one TAB.
+allow	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+allow	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555
+allow	https://chatgpt.com/dots/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/
+allow	HTTPS://CHATGPT.COM/c/11111111-2222-3333-4444-555555555555/
+deny	https://chatgpt.com/
+deny	https://chatgpt.com/dots
+deny	https://chatgpt.com/dots/
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbf
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa%7Ebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb?next=https://example.invalid
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#anything
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/more
+deny	https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com/g/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com//c/11111111-2222-3333-4444-555555555555
+deny	http://chatgpt.com/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com/c/new
+deny	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555g
+deny	https://chatgpt.com/C/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555?
+deny	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555#x
+deny	https://chatgpt.com:443/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com:80/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com./c/11111111-2222-3333-4444-555555555555
+deny	https://www.chatgpt.com/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com.example.invalid/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com@example.invalid/c/11111111-2222-3333-4444-555555555555
+deny	https://name:pass@chatgpt.com/c/11111111-2222-3333-4444-555555555555
+deny	https://@chatgpt.com/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com/x/../c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com%2fc%2f11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555%0A
+deny	https://chatgpt.com\c\11111111-2222-3333-4444-555555555555
+deny	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555 & echo
+deny	https://chatgpt.com/c/11111111-2222-3333-4444-555555555555" --flag
+deny	https://chаtgpt.com/c/11111111-2222-3333-4444-555555555555
+deny	https://chatgpt。com/c/11111111-2222-3333-4444-555555555555
+deny	javascript:void(0)
+deny	file:///c:/Windows
+deny	data:text/plain,hello
+deny	//chatgpt.com/c/11111111-2222-3333-4444-555555555555
+deny	https://example.invalid/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+deny	https://chatgpt.com/dots/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz

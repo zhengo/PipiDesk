@@ -1,0 +1,76 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="桌面小皮 · DotDesk" ResizeMode="NoResize" SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen" Background="#FFFEFA" Foreground="#262421"
+        FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Height" Value="39"/>
+      <Setter Property="MinWidth" Value="78"/>
+      <Setter Property="Background" Value="#F0EFEA"/>
+      <Setter Property="Foreground" Value="#292722"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="10" BorderThickness="1.5"
+                    BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".78"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".58"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#966103"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <StackPanel Width="430" Margin="28,24,28,26">
+    <Grid>
+      <ContentControl x:Name="Avatar" HorizontalAlignment="Left" Width="71" Height="67"/>
+      <StackPanel VerticalAlignment="Center" Margin="86,0,0,0">
+        <TextBlock Text="设置原对话" FontSize="23" FontWeight="Bold"/>
+        <TextBlock x:Name="Status" Margin="0,5,0,0" Foreground="#656159" Text="单击小皮，用默认浏览器打开这段对话。"/>
+      </StackPanel>
+    </Grid>
+    <Border Height="1" Background="#EAE7DD" Margin="0,19,0,20"/>
+    <TextBlock Text="对话网址" FontSize="15" FontWeight="SemiBold"/>
+    <TextBlock Margin="0,7,0,12" Foreground="#635F57" FontSize="13"
+               Text="在网页版打开原对话，从地址栏复制网址。请勿使用「分享」链接。"/>
+    <Border CornerRadius="11" BorderThickness="1.5" Background="White">
+      <Border.Style>
+        <Style TargetType="Border">
+          <Setter Property="BorderBrush" Value="#DDDAD1"/>
+          <Style.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#D99B10"/></Trigger>
+          </Style.Triggers>
+        </Style>
+      </Border.Style>
+      <Grid Margin="10,9" Height="72">
+        <TextBox x:Name="Entry" Padding="0,2" AutomationProperties.Name="原对话网址" FontFamily="Consolas, Microsoft YaHei UI"
+                 FontSize="14" Background="Transparent" BorderThickness="0" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" IsUndoEnabled="False" SpellCheck.IsEnabled="False"/>
+        <TextBlock x:Name="Example" Margin="2,3,0,0" IsHitTestVisible="False" Foreground="#838077"
+                   FontFamily="Consolas, Microsoft YaHei UI" LineHeight="22"
+                   Text="https://chatgpt.com/dots/…~…&#x0a;https://chatgpt.com/c/…"/>
+      </Grid>
+    </Border>
+    <Grid Height="54">
+      <TextBlock x:Name="Feedback" VerticalAlignment="Center" FontSize="13" Foreground="#69655D"
+                 TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                 Text="链接只在本机加密保存。小皮不会读取或发送消息。"/>
+    </Grid>
+    <Grid Margin="0,6,0,0">
+      <Button x:Name="Clear" HorizontalAlignment="Left" Background="Transparent" Foreground="#9C4529"
+              Padding="3,0" Content="清除链接" Visibility="Collapsed"/>
+      <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button x:Name="Cancel" Content="取消" IsCancel="True" Margin="0,0,10,0"/>
+        <Button x:Name="Save" Background="#FFCF35" Content="保存链接" MinWidth="110" IsDefault="True"/>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</Window>

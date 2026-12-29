@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220" stroke-linecap="round" stroke-linejoin="round">
+  <title>桌面小皮 · DotDesk</title>
+  <defs>
+    <radialGradient id="drop" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#351908" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#351908" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="butter" cx=".38" cy=".31" r=".72">
+      <stop offset="0" stop-color="#FFF79A"/>
+      <stop offset=".47" stop-color="#FFDF43"/>
+      <stop offset=".78" stop-color="#FFC124"/>
+      <stop offset=".94" stop-color="#F7940C"/>
+      <stop offset="1" stop-color="#FFB01E"/>
+    </radialGradient>
+    <radialGradient id="paw" cx=".38" cy=".25" r=".79">
+      <stop offset="0" stop-color="#FFEF79"/>
+      <stop offset=".52" stop-color="#FFD433"/>
+      <stop offset=".87" stop-color="#FFAB10"/>
+      <stop offset="1" stop-color="#E7800C"/>
+    </radialGradient>
+    <radialGradient id="foot" cx=".4" cy=".4" r=".67">
+      <stop offset="0" stop-color="#FFCC3E"/>
+      <stop offset=".82" stop-color="#F89911"/>
+      <stop offset="1" stop-color="#E8780B"/>
+    </radialGradient>
+    <radialGradient id="rose" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FF7746" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#FF7845" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#FF7845" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#434049"/>
+      <stop offset=".42" stop-color="#242329"/>
+      <stop offset="1" stop-color="#14141B"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".16" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".56"/>
+      <stop offset=".62" stop-color="#FFFFC8" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#FFF5C0" stop-opacity=".34"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="203" rx="103" ry="14" fill="url(#drop)"/>
+  <g id="feet">
+    <path d="M66 178 C49 182 45 196 52 201 C62 209 91 206 96 195 L97 180 Z" fill="url(#foot)" stroke="#DC780B" stroke-width="2"/>
+    <path d="M174 178 C191 182 195 196 188 201 C178 209 149 206 144 195 L143 180 Z" fill="url(#foot)" stroke="#DC780B" stroke-width="2"/>
+  </g>
+  <g id="wave">
+    <path d="M192 143 C200 134 201 112 213 106 C223 101 233 110 231 124 C229 139 219 155 200 159 Z" fill="url(#paw)" stroke="#DF820C" stroke-width="2.4"/>
+    <path d="M213 115 Q217 109 222 113" fill="none" stroke="#FFF7A8" stroke-width="3.8"/>
+  </g>
+  <g id="body">
+    <path d="M120 13 C143 13 158 33 179 66 C197 95 225 138 210 166 C198 189 166 192 120 192 C74 192 42 189 30 166 C15 138 43 95 61 66 C82 33 97 13 120 13 Z" fill="url(#butter)" stroke="#E9880C" stroke-width="2.6"/>
+    <path d="M61 69 C81 37 99 15 120 15 C141 15 155 32 169 54 C143 23 130 23 114 26 C94 30 83 48 61 69 Z" fill="#FFF6A1" opacity=".76"/>
+    <path d="M86 52 Q94 40 106 36" fill="none" stroke="#FFFFDF" stroke-width="7" opacity=".9"/>
+    <ellipse cx="78" cy="64" rx="3.5" ry="3.6" fill="#FFFFDF" opacity=".88"/>
+    <ellipse cx="57" cy="135" rx="25" ry="15" fill="url(#rose)"/>
+    <ellipse cx="183" cy="135" rx="25" ry="15" fill="url(#rose)"/>
+    <path d="M50 138 l3 -4 M58 139 l3 -4 M179 139 l3 -4 M187 138 l3 -4" fill="none" stroke="#FFE69E" stroke-width="2.6"/>
+    <path d="M109 132 C114 141 126 141 131 132" fill="none" stroke="#542913" stroke-width="4.2"/>
+    <g id="spectacles">
+      <ellipse cx="83" cy="106" rx="32" ry="32" fill="none" stroke="#AE5200" stroke-width="8" opacity=".3"/>
+      <ellipse cx="157" cy="106" rx="32" ry="32" fill="none" stroke="#AE5200" stroke-width="8" opacity=".3"/>
+      <path d="M41 104 L51 102 M189 102 L199 104 M114 102 Q120 97 126 102" fill="none" stroke="#191820" stroke-width="7"/>
+      <ellipse cx="83" cy="102" rx="32" ry="32" fill="url(#glass)" stroke="url(#ink)" stroke-width="7.1"/>
+      <ellipse cx="157" cy="102" rx="32" ry="32" fill="url(#glass)" stroke="url(#ink)" stroke-width="7.1"/>
+      <path d="M60 97 Q63 84 77 79 M134 97 Q137 84 151 79" fill="none" stroke="#FFFFFF" stroke-width="4.5" opacity=".81"/>
+      <path d="M54 86 Q63 70 81 69 M128 86 Q137 70 155 69" fill="none" stroke="#827979" stroke-width="1.7" opacity=".66"/>
+    </g>
+    <g id="eyes">
+      <ellipse cx="87" cy="104" rx="9.3" ry="12.5" fill="url(#ink)"/>
+      <ellipse cx="153" cy="104" rx="9.3" ry="12.5" fill="url(#ink)"/>
+      <ellipse cx="84.5" cy="99" rx="3.3" ry="3.3" fill="#FFFFFF"/>
+      <ellipse cx="150.5" cy="99" rx="3.3" ry="3.3" fill="#FFFFFF"/>
+      <ellipse cx="90.5" cy="108" rx="1.6" ry="1.6" fill="#FFF3CC"/>
+      <ellipse cx="156.5" cy="108" rx="1.6" ry="1.6" fill="#FFF3CC"/>
+    </g>
+    <g id="bow">
+      <path d="M119 162 Q154 137 152 167 Q152 192 119 175 Q88 192 88 167 Q86 137 119 162 Z" fill="#AC5100" opacity=".38"/>
+      <path d="M121 161 C105 152 90 141 90 165 C90 188 105 176 121 170 C136 176 150 188 150 165 C150 141 136 152 121 161 Z" fill="url(#ink)" stroke="#17151D" stroke-width="2"/>
+      <path d="M95 158 Q96 153 104 157 M136 157 Q144 153 145 158" stroke="#69636B" stroke-width="2.6" fill="none"/>
+      <path d="M102 163 L116 165 M138 163 L124 165" stroke="#100F16" stroke-width="3.2" fill="none"/>
+      <path d="M111 165 Q111 155 120 155 Q129 155 129 165 Q129 175 120 175 Q111 175 111 165 Z" fill="url(#ink)" stroke="#14141B" stroke-width="2"/>
+      <path d="M116 160 Q119 158 122 159" stroke="#77727A" stroke-width="2.3" fill="none"/>
+    </g>
+  </g>
+  <g id="hand">
+    <path d="M32 140 C24 142 15 153 15 164 C15 177 26 181 36 174 C44 169 48 160 47 154" stroke="#C96D06" stroke-width="2.4" fill="url(#paw)"/>
+    <path d="M22 160 Q24 154 30 150" stroke="#FFF38A" stroke-width="4" fill="none"/>
+  </g>
+</svg>
