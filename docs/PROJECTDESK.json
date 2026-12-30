@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "features": {
+      "path": "docs/FEATURES.md",
+      "rows": [
+        {
+          "id": "F-001",
+          "title": "智能体订阅与独立计费提示",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "actual": "0.14.1"
+        },
+        {
+          "id": "F-002",
+          "title": "原 Dot 的 Slack 私信与气泡回复",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "actual": "0.14.1"
+        },
+        {
+          "id": "F-003",
+          "title": "WorkBuddy 接入与额度评估（仅状态说明）",
+          "status": "已登记",
+          "platforms": [
+            "Windows"
+          ]
+        },
+        {
+          "id": "F-004",
+          "title": "关于页、官网与手动检查更新",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "actual": "0.14.1"
+        },
+        {
+          "id": "F-005",
+          "title": "Windows 安装与回退",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "actual": "0.14.1"
+        },
+        {
+          "id": "F-006",
+          "title": "聊天窗收起后的内存与长期稳定性",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "actual": "0.14.1"
+        },
+        {
+          "id": "F-007",
+          "title": "macOS 接入计划",
+          "status": "已登记",
+          "platforms": [
+            "macOS"
+          ]
+        }
+      ]
+    },
+    "bugs": {
+      "path": "docs/BUGS.md",
+      "rows": [
+        {
+          "id": "B-001",
+          "title": "关于页匿名查询受限",
+          "status": "已登记",
+          "platforms": [
+            "Windows"
+          ]
+        },
+        {
+          "id": "B-002",
+          "title": "Slack 投递后可能没有原 Dot 回复",
+          "status": "已登记",
+          "platforms": [
+            "Windows"
+          ]
+        },
+        {
+          "id": "B-003",
+          "title": "旧版长期运行工作集曾超过目标",
+          "status": "已登记",
+          "platforms": [
+            "Windows"
+          ]
+        }
+      ]
+    },
+    "decisions": {
+      "path": "docs/PRODUCT.md",
+      "rows": [
+        {
+          "id": "D-001",
+          "title": "单仓多端，Windows 先发"
+        },
+        {
+          "id": "D-002",
+          "title": "原伙伴限官方授权的指定私信"
+        },
+        {
+          "id": "D-003",
+          "title": "各智能体独立授权与计费"
+        },
+        {
+          "id": "D-004",
+          "title": "节奏记录自愿开启，报告在本机生成"
+        },
+        {
+          "id": "D-005",
+          "title": "官网就绪检查与手动查询更新"
+        },
+        {
+          "id": "D-006",
+          "title": "优先介绍离线陪伴，聊天按需接入"
+        }
+      ]
+    },
+    "releases": {
+      "path": "docs/RELEASE.md",
+      "rows": [
+        {
+          "id": "windows/v0.14.1",
+          "title": "Windows x64 0.14.1",
+          "status": "已发布",
+          "platforms": [
+            "Windows"
+          ],
+          "actual": "0.14.1"
+        }
+      ]
+    }
+  }
+}
