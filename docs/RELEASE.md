@@ -2,10 +2,16 @@
 
 | 平台 | 版本 | 状态 | 分发 |
 | --- | --- | --- | --- |
-| Windows x64 智能体版 | 0.14.1 | 正式版，未签名 | [安装器、免安装 ZIP 与 SHA-256](https://github.com/zhengo/PipiDesk/releases/latest) |
+| Windows x64 桌宠 | 0.15.0 | 未签名 | [正式版下载与 SHA-256](https://github.com/zhengo/PipiDesk/releases/latest) |
+| Windows x64 智能体版 | 0.14.1 | 历史正式版，未签名 | [旧版下载与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
 | Windows x64 | 0.1.0-preview.1 | 本地预览，未签名 | 免安装 ZIP，未上传 |
 | macOS | 未定 | 待开发、未验收 | 无 |
-| GitHub | [zhengo/PipiDesk](https://github.com/zhengo/PipiDesk) | MIT | 标签 `windows/v0.14.1` |
+| GitHub | [zhengo/PipiDesk](https://github.com/zhengo/PipiDesk) | MIT | 按平台和版本独立标记 |
+
+## 0.15.0 变更
+
+- F-008 新增健康习惯视图和手腕提醒，工作强度单独展示。B-004 修正周、月、年视图的格子比例。
+- Windows x64 使用原有 .NET Framework 4.8，安装路径分版本。回退前先退出正在使用的程序，查看[统计文件兼容说明](RHYTHM.md)。旧版本不会清除新版的小时回应汇总。
 
 ## 已授权发布与验收范围
 
@@ -13,7 +19,7 @@
 
 | 平台与版本 | 源码提交 | 实际交付与关联编号 | 验收结论 | 授权发布入口 |
 | --- | --- | --- | --- | --- |
-| Windows x64 0.14.1，未签名 | `c8c95a1` | F-001 智能体及计费提示、F-002 原伙伴试验、F-003 仅状态说明、F-004 关于页、F-005 安装器与 ZIP、F-006 聊天窗按需加载 | Windows 11 x64 离线与隔离安装检查通过，B-001、B-002、B-003 仍待核查 | [windows/v0.14.1 安装包与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
+| Windows x64 0.14.1，未签名，2026-12-30 | `c8c95a1` | F-001 智能体及计费提示、F-002 原伙伴试验、F-003 仅状态说明、F-004 关于页、F-005 安装器与 ZIP、F-006 聊天窗按需加载 | Windows 11 x64 离线与隔离安装检查通过，B-001、B-002、B-003 仍待核查 | [windows/v0.14.1 安装包与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
 
 **0.14.1 本机发布验收摘要**
 

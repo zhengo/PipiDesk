@@ -247,14 +247,21 @@ class WindowTests {
                     opts.View.UpdateLayout();
                 };
                 chartClick("查看示例");
+                Program.Check(Find<TextBlock>(report,b=>b.Text=="完成率").Count==1,"default habit map");
+                foreach(bool work in new[]{false,true}){
+                chartClick(work?"工作强度":"健康习惯");
                 foreach(int n in new[]{1,2,0}){
                     chartClick(new[]{"周报","月报","年报"}[n]);await Task.Delay(140);
                     var squares=Find<Border>(report,b=>b.Tag as string=="rhythm-cell");
                     Program.Check(squares.Count==new[]{168,30,365}[n],"calendar count");
-                    Capture(opts.View,new[]{"myweek.png","mymonth.png","myyear.png"}[n]);
+                    foreach(var tile in squares)Program.Check(tile.ActualWidth>0 && tile.ActualWidth==tile.ActualHeight,"square in layout");
+                    Program.Check(Find<TextBlock>(report,b=>b.Text==(work?"累计计时":"完成率")).Count==1,"metric switched");
+                    Capture(opts.View,(work?"work-":"")+new[]{"myweek.png","mymonth.png","myyear.png"}[n]);
                     squares[0].RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice,0){RoutedEvent=UIElement.MouseEnterEvent});
                     Program.Check(Find<TextBlock>(report,b=>b.Tag as string=="rhythm-detail")[0].Text.Contains("月"),"calendar hover");
                 }
+                }
+                chartClick("健康习惯");
                 chartClick("返回我的记录");
                 bool previewSeen=false;
                 var modal=app.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(delegate{

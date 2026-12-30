@@ -30,8 +30,15 @@ internal static class DayTest
         Program.Check(r.Advance(one,day.AddSeconds(360),false,false)=="喝水","snooze");
         one.Tea=7; r.Advance(one,day.AddSeconds(390),true,false);
         Program.Check(r.Advance(one,day.AddSeconds(420),true,false)==null,"quiet tea");
+        var wrist=new Reminders();
+        var hand=new Habits {Water=0,Walk=0,LookAway=0,Stretch=0,Wrist=1,Tea=-1};
+        wrist.Advance(hand,day,false,false);wrist.Advance(hand,day.AddSeconds(30),false,false);
+        Program.Check(wrist.Advance(hand,day.AddMinutes(1),false,false)=="放松手腕","wrist independent interval");
+        wrist.Later(day.AddMinutes(1),1,"放松手腕");
+        wrist.Advance(hand,day.AddSeconds(90),false,false);
+        Program.Check(wrist.Advance(hand,day.AddMinutes(2),false,false)=="放松手腕" && wrist.Snoozed,"wrist snooze");
         var legacy=Habits.Parse(System.Text.Encoding.UTF8.GetBytes("{\"Name\":\"\\u5c0f\\u76ae\",\"Begin\":540,\"Follow\":false,\"Override\":\"\",\"DayMode\":\"\"}"));
-        Program.Check(legacy.Name=="小皮" && !legacy.Follow && !legacy.Track,"legacy preference migration");
+        Program.Check(legacy.Name=="小皮" && !legacy.Follow && !legacy.Track && legacy.Wrist==0,"legacy preference migration");
         legacy.Name="伴\\侣\"";
         Program.Check(Habits.Parse(legacy.Bytes()).Name==legacy.Name,"quoted nickname");
         var path=System.IO.Path.Combine("test-"+Guid.NewGuid().ToString("N"),"report");
@@ -54,6 +61,11 @@ internal static class DayTest
         rhythm.Respond(end,"喝水",0);Program.Check(rhythm.Run==3000,"water does not reset work");
         rhythm.Respond(end,"起来走走、伸展身体",0);
         Program.Check(rhythm.Run==0 && rhythm.Today.Breaks==1 && rhythm.Today.Done==2 && rhythm.Today.Streak==0,"merged rest counts once");
+        rhythm.Respond(end,"临时提醒到时间啦",0);
+        Program.Check(rhythm.Today.Done==2 && rhythm.Today.Completed[10]==2 && rhythm.Today.Skipped[10]==2,"merged once, no timeout, snooze or temporary");
+        Program.Check(Poster.ChoiceLevel(0,0)==0 && Poster.ChoiceLevel(0,1)==1 && Poster.ChoiceLevel(1,3)==2 &&
+            Poster.ChoiceLevel(2,2)==3 && Poster.ChoiceLevel(3,1)==4 && Poster.ChoiceLevel(4,0)==5,"distinct no-data and completion boundaries");
+        Program.Check(Digest.Rate(0,0)=="—" && Digest.Rate(1,2)=="33%" && Digest.Rate(0,3)=="0%" && Digest.Rate(3,0)=="100%","rate rounding");
         rhythm.Tick(end.AddSeconds(20),true,false);rhythm.Tick(end.AddSeconds(40),false,true);
         Program.Check(rhythm.Run==0,"pause");
         rhythm.Tick(end.AddDays(1),true,false);Program.Check(rhythm.Today.Skip==0,"next day reset");
@@ -62,14 +74,38 @@ internal static class DayTest
         foreach(int mode in new[]{0,1,2}){
             var d=new Digest(rows,day,mode);
             Program.Check(d.Skip==2 && d.Done==2 && d.Days==1 && d.Seconds==3020 && d.Blocks==2 && d.Actions[3]==1,"history totals");
+            Program.Check(d.Completion=="50%" && d.HourlyChoices && Poster.Shade(rows[day],10,true)==3 &&
+                Poster.Shade(rows[day],9,true)==0 && Poster.Shade(rows[day],9,false)==1,"stored choices and work independent");
             var sample=OptionsDialog.Sample(mode);
+            Poster.Save(new Poster().Render(sample,true,false,false),new[]{"work-week.png","work-month.png","work-year.png"}[mode]);
+            foreach(bool health in new[]{false,true}){
+                var compact=new Poster().Render(sample,true,true,health);
+                Program.Check(compact.PixelHeight==1440 && compact.PixelWidth==1080,"compact render in both modes");
+            }
             var image=new Poster().Render(sample,true);
             Poster.Save(image,new[]{"week.png","month.png","year.png"}[mode]);
             Program.Check(image.PixelWidth==1080 && image.PixelHeight==1440 && sample.Days>0,"export dimensions");
         }
         Poster.Save(new Poster().Render(OptionsDialog.Sample(0),true,true),"safe.png");
         Program.Check(Digest.First(new DateTime(2027,1,1),0)==new DateTime(2026,12,28) && Digest.Shift(new DateTime(2028,2,1),1,1)==new DateTime(2028,3,1),"year boundary and leap");
-        rhythm.Clear();Program.Check(store.History().Count==0,"erase");
+        rhythm.Enable(true);
+        rhythm.Respond(end.AddHours(1),"看看远处、放松手腕、起来走走、喝水、伸展身体、下午茶",0);
+        rhythm.Enable(false);
+        var all=store.History()[day];
+        Program.Check(all.Completed[11]==1 && all.Done==3 && all.Breaks==2 && all.Actions[5]==1 &&
+            all.Actions[0]==2 && all.Actions[2]==1 && all.Actions[4]==1,"six actions and merged denominator");
+        var hourlyFile=System.IO.Path.Combine(path,"rhythm-choices.bin");
+        Program.Check(new System.IO.FileInfo(System.IO.Path.Combine(path,"rhythm.bin")).Length==164,"legacy layout");
+        System.IO.File.Delete(hourlyFile);
+        rows=store.History();
+        var oldWeek=new Digest(rows,day,0);
+        Program.Check(!oldWeek.HourlyChoices && oldWeek.Completion=="60%" && rows[day].Hours[10]==3000,"older day retains daily rate and work hours");
+        new Poster().Render(oldWeek);
+        rhythm.Enable(true);rhythm.Respond(end,"放松手腕",0);rhythm.Enable(false);
+        all=store.History()[day];
+        Program.Check(!all.HasHourly && all.Actions[5]==1 && all.Done==4,"mixed day stays daily");
+        rhythm.Clear();Program.Check(store.History().Count==0 && !System.IO.File.Exists(hourlyFile),"erase both");
+        Console.WriteLine("PASS - dual maps, choices, six activities, legacy and mixed weeks, exports and clean-up.");
         Console.WriteLine("PASS - opt-in, hourly sums, streaks, snooze vs skip vs ignored, merged actions, persistence, daily rollover, reports, PNG and erase.");
         Console.WriteLine("PASS - 2880 clock roundtrips, boundaries, overtime, overnight, breaks and manual day override.");
     }

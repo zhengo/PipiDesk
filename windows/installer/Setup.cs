@@ -5,17 +5,17 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Linq;
-[assembly:AssemblyVersion("0.14.1.0")]
+[assembly:AssemblyVersion("0.15.0.0")]
 [assembly:AssemblyTitle("PipiDesk Setup")]
 internal static class Setup
 {
-    const string Label="PipiDesk · 0.14.1";
+    const string Label="PipiDesk · 0.15.0";
     const string Login="DotDesk / Desktop companion - start at sign-in";
     static string folder,shortcut,startup,exe;
     static byte[] data;
     static void Paths(string programs,string menu,string boot)
     {
-        folder=Path.Combine(programs,"PipiDesk","0.14.1");
+        folder=Path.Combine(programs,"PipiDesk","0.15.0");
         exe=Path.Combine(folder,"PipiDesk.exe");
         shortcut=Path.Combine(menu,Label+".lnk");
         startup=Path.Combine(boot,"DotDesk.lnk");

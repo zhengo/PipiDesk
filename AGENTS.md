@@ -23,7 +23,7 @@
 
 | 平台 | 责任范围 | 构建和验收入口 | 当前状态 |
 | --- | --- | --- | --- |
-| Windows x64 | Windows 维护者负责 `windows/`、本机测试与打包 | `windows/slack-pilot/test.ps1 -UI` 与 `windows/installer/build.ps1 -Test`，见 [安装指南](windows/installer/README.md) | 0.14.1 正式版，聊天连接试验中 |
+| Windows x64 | Windows 维护者负责 `windows/`、本机测试与打包 | `windows/slack-pilot/test.ps1 -UI` 与 `windows/installer/build.ps1 -Test`，见 [安装指南](windows/installer/README.md) | 0.15.0 正式版，聊天连接试验中 |
 | macOS | 负责人待定，接手后在 `macos/` 独立实现 | [接入和验收清单](macos/README.md)，暂无构建入口 | 待开发、未验收 |
 | 共享 | 统筹协调两端维护者 | [契约](shared/contracts/README.md)、[向量](shared/contracts/links.tsv)、[原画](shared/art/xiaopi.svg)、[隐私](PRIVACY.md) | Windows 已接入，macOS 待接入 |
 

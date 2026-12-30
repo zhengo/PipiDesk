@@ -13,8 +13,8 @@ using Point = System.Drawing.Point;
 using Forms = System.Windows.Forms;
 
 [assembly: AssemblyTitle("PipiDesk")]
-[assembly: AssemblyVersion("0.14.1.0")]
-[assembly: AssemblyInformationalVersion("0.14.1")]
+[assembly: AssemblyVersion("0.15.0.0")]
+[assembly: AssemblyInformationalVersion("0.15.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: InternalsVisibleTo("Pilot.Tests")]
 

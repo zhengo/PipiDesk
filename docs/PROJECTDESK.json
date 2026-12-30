@@ -79,6 +79,19 @@
           "platforms": [
             "macOS"
           ]
+        },
+        {
+          "id": "F-008",
+          "title": "六项健康习惯与工作强度双视图",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "0.15.0",
+          "actual": "0.15.0"
         }
       ]
     },
@@ -108,6 +121,18 @@
           "platforms": [
             "Windows"
           ]
+        },
+        {
+          "id": "B-004",
+          "title": "热力图格子宽高不一致",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "actual": "0.15.0"
         }
       ]
     },
@@ -137,6 +162,10 @@
         {
           "id": "D-006",
           "title": "优先介绍离线陪伴，聊天按需接入"
+        },
+        {
+          "id": "D-007",
+          "title": "按主动回应计算完成率，保留旧日报"
         }
       ]
     },
@@ -144,6 +173,8 @@
       "path": "docs/RELEASE.md",
       "rows": [
         {
+          "updated": "2026-12-30",
+          "proof": "https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1",
           "id": "windows/v0.14.1",
           "title": "Windows x64 0.14.1",
           "status": "已发布",

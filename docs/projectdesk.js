@@ -5,6 +5,9 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const sources = {};
 const labels = {
+  "F-008": "六项健康习惯与工作强度双视图",
+  "B-004": "热力图格子宽高不一致",
+  "D-007": "按主动回应计算完成率，保留旧日报",
   "F-001": "智能体订阅与独立计费提示",
   "F-002": "原 Dot 的 Slack 私信与气泡回复",
   "F-003": "WorkBuddy 接入与额度评估（仅状态说明）",
@@ -58,7 +61,10 @@ readTable("decisions", "PRODUCT.md", "编号", 4, ([id]) => ({id, title: labels[
 readTable("releases", "RELEASE.md", "平台与版本", 5, c => {
   const match = c[4].match(/\[(windows\/v(\d+\.\d+\.\d+)) /);
   assert(match && c[0].includes(match[2]) && c[4].includes("/releases/tag/" + match[1] + ")"));
-  return {id: match[1], title: "Windows x64 " + match[2], status: "已发布",
+  const date = c[0].match(/\d{4}-\d{2}-\d{2}/);
+  const proof = "https://github.com/zhengo/PipiDesk/releases/tag/" + match[1];
+  assert(date && c[4].includes("(" + proof + ")"));
+  return {updated: date[0], proof, id: match[1], title: "Windows x64 " + match[2], status: "已发布",
     platforms: ["Windows"], actual: match[2]};
 });
 assert(Object.keys(labels).every(id => seen.has(id)), "Check missing source rows");
