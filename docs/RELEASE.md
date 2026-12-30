@@ -2,11 +2,18 @@
 
 | 平台 | 版本 | 状态 | 分发 |
 | --- | --- | --- | --- |
+| Windows x64 智能体版 | 0.14.1 | 正式版，未签名 | [安装器、免安装 ZIP 与 SHA-256](https://github.com/zhengo/PipiDesk/releases/latest) |
 | Windows x64 | 0.1.0-preview.1 | 本地预览，未签名 | 免安装 ZIP，未上传 |
 | macOS | 未定 | 待开发、未验收 | 无 |
-| GitHub | 无公开仓库或已发布版本 | 待所有者确认 | 无公开下载链接 |
+| GitHub | [zhengo/PipiDesk](https://github.com/zhengo/PipiDesk) | MIT | 标签 `windows/v0.14.1` |
 
-## Windows 预览变更
+## 关于页开放条件
+
+- [产品配置](../shared/product.json)内嵌在 Windows 智能体版。正式中文入口为 `https://duorb.com/pipidesk/`，英文地址预留。访问官网时只请求同路径的 `ready.json`。品牌侧应在页面可用后返回 HTTP 200 和 `{"product":"pipidesk","ready":true}`。拒绝跳转，不使用响应中的链接。
+- GitHub 路径为 `zhengo/PipiDesk`。检查更新通过匿名的 [GitHub Release 列表](https://docs.github.com/en/rest/releases/releases)查询，按三段版本号比较 `windows/vX.Y.Z`，忽略草稿和预发布。若超出单页范围则提示用户到 GitHub 核对。只查看发布说明，不执行安装。
+- 品牌标记、真实仓库和跨版本更新需在开放后复核。暂不宣称已上线。
+
+## 旧版链接入口 0.1.0 预览变更
 
 首版支持原创小皮、透明置顶、悬停挥手、眨眼、点击和拖动、右键和托盘菜单、设置与清除、记忆位置，以及本机配置的 Dot 私聊和常规对话地址。气泡只报告本地状态，系统接收打开请求不代表网页加载成功。没有新助手、登录接管、实时消息和网站集成。
 

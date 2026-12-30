@@ -1,49 +1,82 @@
-<p align="center"><img src="docs/preview.png" width="216" alt="桌面小皮与写着本地提示的气泡"></p>
+<p align="center"><img src="shared/art/xiaopi.svg" width="128" alt="戴圆眼镜、打领结的桌面小皮"></p>
 
-# 桌面小皮 · DotDesk
+# PipiDesk｜桌面小皮
 
-把已经在用的那段对话放到桌面上。单击戴圆眼镜的小黄三角，系统默认浏览器就会收到打开原对话的请求。你可以指定同一个 Dot 的私聊，也可以选一条已经存在的常规 ChatGPT 对话。
+**跟你一起上班，陪你按时休息。** 桌面小皮是一只可以随手拖到屏幕角落的 Windows 桌宠。摸摸头、喂块饼干，或按 **Alt + Shift + X** 唤出对话框。连接自己的智能体后，回复会出现在小皮身边。
 
-| 平台 | 状态 | 获取与运行 |
+[下载 Windows 版](https://github.com/zhengo/PipiDesk/releases/latest)　·　[安装与卸载](windows/installer/README.md)　·　[连接智能体和费用说明](docs/PARTNERS.md)　·　[隐私](PRIVACY.md)　·　[MIT](LICENSE)
+
+**Windows 10 22H2 / 11 x64 · .NET Framework 4.8 · 0.14.1 · 合璧出品**
+
+## 从第一次见面开始
+
+1. 在 [GitHub Releases](https://github.com/zhengo/PipiDesk/releases) 选择文件名以 `-setup.exe` 结尾的安装包，或下载 Windows x64 ZIP，解压后运行 `PipiDesk.exe`。程序未签名，请先比对同页 SHA-256。GitHub 的 Source code 是源码包。
+2. 右键小皮 → 设置，给它起名，设置工作日、午休和下班时间。**无需登录就能用陪伴、作息和本地提醒。** 默认不开机启动。
+3. 想聊天时，再从「智能体中心」添加自己的连接。各平台的权限、额度和账单独立，请阅读[计费说明](docs/PARTNERS.md)。个人订阅不一定抵扣 API 用量。
+
+<p align="center">
+<img src="docs/screens/eyes.png" width="104" alt="睁眼看你">
+<img src="docs/screens/stride.png" width="104" alt="走两步">
+<img src="docs/screens/dress3.png" width="104" alt="围上红围巾">
+<img src="docs/screens/dress5.png" width="104" alt="中秋兔耳">
+<img src="docs/screens/small.png" width="104" alt="一起下班">
+</p>
+
+## 小皮的一天
+
+| 随手聊两句 | 忙起来也记得休息 | 看看这一周 |
 | --- | --- | --- |
-| Windows x64 | 0.1.0-preview.1，本地预览，未签名 | 解压本地 ZIP 运行，或[从源码构建](windows/README.md) |
-| macOS | 待开发，未验收 | [接入计划](macos/README.md)，暂无应用 |
-| 公开发布 | 尚无 | 仓库名、许可和首发版本待确认 |
+| <img src="docs/screens/agents.png" width="248" alt="智能体中心"> | <img src="docs/screens/day.png" width="248" alt="设置工作日和午休"> | <img src="docs/screens/myweek.png" width="248" alt="按小时查看节奏示例"> |
+| 单击打开，再点收起。每位伙伴单独保留本次运行的草稿和回复。 | 午休、下班、临时加班跟随你的时间。喝水、走动提醒可完成、延后或跳过。 | 统计默认关闭。自愿开启后，周报按小时，月报和年报按天。可导出精简分享图。 |
 
-## 第一次使用
+以上均为程序在隔离环境中生成的示例图。深色只表示累计计时更长。[查看完整周报示例](docs/screens/week.png) · [年度热力图](docs/screens/myyear.png) · [提醒示例](docs/screens/water.png)
 
-1. 在 Windows 10 22H2 或 Windows 11 x64 上准备 .NET Framework 4.8 或更新的 4.x 运行时。将运行包完整解压到新目录，双击 `DotDesk.exe`。不需要管理员权限或安装程序。此预览未签名，启动前请核对来源与 SHA-256。
-2. 在浏览器登录你自己的账号，打开**原来的那段私聊**，从地址栏复制完整网址。请勿点「分享」。[分享链接](https://help.openai.com/zh-hans-cn/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt)与原会话入口用途不同。
-3. 单击小皮，把网址粘到设置框，点「保存链接」。支持 `https://chatgpt.com/dots/…~…` 或 `https://chatgpt.com/c/…`，省略号仅示意。未配置时只显示设置，保存不会直接打开浏览器。
-4. 再单击一次，核对默认浏览器中的账号、原聊天与前文。小皮不会读取它们。若打开的页面不符，右键重新设置，不要把真实网址贴进公开反馈。
-
-## 日常操作
-
-| 动作 | 结果 |
+| 平台 | 状态 |
 | --- | --- |
-| 悬停 | 小皮挥手，气泡显示「本地提示」 |
-| 单击 | 打开已保存的对话，双击不会重复请求 |
-| 左键拖动 | 调整位置，松开记住坐标，不打开网页 |
-| 右键玩偶或托盘图标 | 打开原对话、设置链接、隐藏或显示、移回主屏、退出 |
-| 单击托盘图标或再次运行 EXE | 找回隐藏的玩偶 |
-| 设置链接 → 清除链接 → 确认清除 | 只清除本机入口，保留在线聊天 |
+| Windows x64 桌宠 | 正式版 0.14.1，安装包和免安装 ZIP |
+| Windows 聊天连接 | 可选试验功能，需自行配置授权。WorkBuddy 尚未接入 |
+| macOS | 待开发，[接入清单](macos/README.md) |
 
-## 隐私和限制
 
-- 这是独立的本地入口。不会创建助理、发消息、接入聊天内容或显示 AI 回复。气泡只报告本地状态。无登录接管、浏览器插件、后台联网、自动启动或更新。未使用任何官方角色或 Logo。
-- 链接只在 `%LOCALAPPDATA%\DotDesk` 中通过当前用户的 DPAPI 加密保存。位置另存。程序不监听剪贴板，设置框不会重新展示已存网址。浏览器可能像平常一样保留访问记录。详见 [隐私规则](PRIVACY.md)。
-- 仅支持两种严格的 HTTPS [地址结构](shared/contracts/README.md)。不接收主页、分享页、自定义协议、查询参数、片段或外站。账号不对、会话已删除或网站路由变化都可能使原链接失效。系统可能打开新标签；程序不操控浏览器，也不能验证登录结果或保证复用标签。
-- 玩偶默认置顶，启动、悬停和拖动不主动抢焦点。用户打开设置或浏览器时相应窗口可以取得焦点。退出后不会常驻。移除程序时先退出，再按需移除解压目录和本程序的数据目录。
+## Windows 桌面陪伴与智能体中心
 
-## 构建与验收
+[安装包与卸载说明](windows/installer/README.md) · [分版本功能与实现](docs/PRODUCT.md)
 
-在 Windows x64 的仓库根目录用 PowerShell 运行，依赖系统 C# 编译器和 .NET Framework 4.8。
+- 右键 → 桌面显示 → 玩偶置顶。默认开启，取消后记住选择。独立于聊天窗置顶与图钉。点击菜单外部或按 Esc 即可收起。
+- 右键 → 智能体中心，或点聊天窗的伙伴名称。扣子使用浏览器授权，百炼使用本机保存的专用密钥。添加后点「使用」才切换。每个伙伴独享草稿、最近回复和会话。
+- Kimi Code 和 MiniMax M Plan 需对应套餐专用 Key。DeepSeek、豆包模型和百炼模型走独立 API 账单。每条新增连接在首次发送前提示计费方式，可选本机每月发送次数上限。程序不查询余额。
+- 设置 → 关于，查看合璧出品标识与实际运行版本。可手动检查 Windows 正式版、访问产品官网或 GitHub。官网和仓库在开放前会提示状态，程序不会自动下载或安装。
+- 直接按 Alt + Shift + X 打开或收起输入框。可换组合键或关闭。回复使用独立气泡，支持展开、复制和固定。
+- 设置昵称、工作日、午休和晚餐。右键开启今天加班，12/24 小时显示可切换。下班后会睡觉，仍能随时叫醒。
+- 喝水、走动、远眺、伸展与下午茶在本机计时，支持完成、延后、跳过和专注。提醒明确标出本地来源。
+- 设置 → 我的，或右键进入[我的节奏](docs/RHYTHM.md)。记录默认关闭，可先试用示例。悬停方格查看累计时长，按小时看周报，按天看月报和年报。分享前可预览精简版，手动保存 PNG。
+- 鼠标移入时会睁眼，移开后闭眼。右键进入「陪它玩」试试走两步，散步时才伸出小脚。摸摸头、喂饼干和玩球可累积成长点数。元旦、春节、端午、中秋和圣诞自动搭配配饰。可以保持常服，也可开启附近散步。
+
+
+- 单击玩偶打开聊天，拖动改变位置。图钉可记住固定状态，未固定时失焦收起。× 和 Esc 都保留本次运行的草稿。
+- 在设置中调整大小、悬停、置顶、回复弹窗、常驻任务栏和开机启动。后两项默认关闭。支持回车发送、Shift + Enter 换行。
+- 连接和重试在聊天窗。断开与忘记授权在设置里，需要再次确认。可选用 Windows 当前用户的 DPAPI 加密保存授权。
+- 可以主动查收已绑定私信里的新消息。**Slack 投递成功不保证 Dot 回复。** 已观察到指定成员的新私信能显示在桌面，应用发出的消息仍可能没有回复。跨渠道不保证延续同一条聊天记录。程序不会生成替代回复。
+
+桌面版需 Windows x64 和 .NET Framework 4.8。离线功能无需账号。扣子与百炼可独立使用，配置见[连接指南](docs/PARTNERS.md)。只有原伙伴路线需要自己的 Slack 工作区、应用配置及授权。无需安装 Slack 桌面客户端。先核对 [权限、首次连接与撤销方式](windows/slack-pilot/README.md)。程序只使用指定私信，Slack 授予的用户权限范围更广。不要把配置、私信或令牌贴到 Issue。
+
+从仓库根目录用 Windows PowerShell 构建和测试。测试使用隔离数据与模拟消息。
 
 ```powershell
-.\windows\build.ps1 -Test
-.\windows\build\DotDesk.exe
+.\windows\slack-pilot\test.ps1 -UI
+.\windows\slack-pilot\build.ps1
+.\windows\installer\build.ps1 -Test
+.\windows\build\slack-pilot\PipiDesk.exe
 ```
 
-自动测试使用虚构标识、临时目录和可观察的系统打开请求，不访问真实对话。验收时还要对解压后的程序做首次启动检查，实际登录后的原会话归属由用户核对。详见 [Windows 验收](windows/README.md)、[macOS 清单](macos/README.md) 和 [各端发布流程](docs/RELEASE.md)。
+## 验证范围和已知限制
 
-本仓库采用单仓多端结构。源码、测试、文档和原创 SVG 拟按 [MIT](LICENSE) 开源，最终许可待项目所有者确认。[素材和依赖声明](NOTICE.md) · [协作规则](AGENTS.md)
+订阅、按量模型、扣子与百炼仅完成模拟收发和本地界面测试，真实授权、计费、回调及会话连续性待实测。Slack 仍需自行配置，昵称手填。自动核对 Dot 名称、真实回复稳定性、首次引导、完整更新流程和新用户实机安装尚待验收。官网可单独演示昵称、节日配饰和作息切换。
+
+[完整方案与验收条件](docs/PRODUCT.md) · [版本和发布流程](docs/RELEASE.md)
+
+## 开发与许可
+
+本项目采用单仓多端结构。当前桌宠程序在 `windows/slack-pilot/`，安装器在 `windows/installer/`。历史链接预览程序 `DotDesk.exe` 只打开用户配置的网址，未随本次正式版分发。[旧入口开发说明](windows/README.md)
+
+源码、文档及项目原创小皮画稿使用 [MIT](LICENSE)。合璧名称与标识的使用范围见[素材声明](NOTICE.md)。[协作规则](AGENTS.md) · [互动网页源码](site/README.md)

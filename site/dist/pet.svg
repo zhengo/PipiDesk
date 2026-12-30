@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="174" viewBox="0 0 180 174" stroke-linecap="round" stroke-linejoin="round">
+  <title>DotDesk · 闭眼小皮</title>
+  <defs>
+    <radialGradient id="lemon" cx=".42" cy=".32" r=".78">
+      <stop offset="0" stop-color="#FFE886"/>
+      <stop offset=".61" stop-color="#F5D65C"/>
+      <stop offset="1" stop-color="#DDB942"/>
+    </radialGradient>
+    <linearGradient id="silk" x1=".3" y1="0" x2=".46" y2="1">
+      <stop offset="0" stop-color="#111113"/>
+      <stop offset=".32" stop-color="#373538"/>
+      <stop offset=".76" stop-color="#1C1B1F"/>
+      <stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+  </defs>
+  <g id="body">
+    <path d="M90 6 C109 6 117 19 129 39 L168 105 Q178 124 171 138 Q163 154 140 154 H40 Q12 154 7 134 Q3 121 13 103 L57 29 Q71 6 90 6 Z" fill="url(#lemon)"/>
+    <path d="M57 33 Q73 8 91 9 Q109 9 120 30 Q107 14 91 14 Q74 13 57 33 Z" fill="#FFF4BB" opacity=".28"/>
+    <g id="glasses">
+      <path d="M35 56 L40 57 M68 58 Q74 56 80 60 M108 61 L117 62" fill="none" stroke="#232023" stroke-width="3.2"/>
+      <path d="M55 31 C74 31 72 85 52 85 C33 85 36 31 55 31 Z M95 34 C114 34 113 87 92 87 C74 87 74 34 95 34 Z" fill="none" stroke="#201F20" stroke-width="4.7"/>
+      <g id="eyes">
+        <path d="M46 56 Q54 65 61 56 M86 59 Q94 68 101 59" fill="none" stroke="#201F20" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g id="bow">
+      <path d="M71 152 Q104 136 108 138 Q114 138 112 163 Q112 172 105 169 L71 156 Q38 172 35 169 Q30 167 32 144 Q32 135 40 138 Z" fill="url(#silk)"/>
+      <path d="M67 152 Q72 148 76 152 L76 157 Q71 160 67 156 Z" fill="url(#silk)"/>
+    </g>
+  </g>
+</svg>

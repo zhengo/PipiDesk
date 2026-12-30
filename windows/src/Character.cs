@@ -16,10 +16,13 @@ namespace DotDesk
     {
         readonly Dictionary<string, Brush> brushes = new Dictionary<string, Brush>();
         readonly Dictionary<string, Canvas> layers = new Dictionary<string, Canvas>();
-        readonly ScaleTransform blink = new ScaleTransform(1, 1, 120, 104);
-        readonly RotateTransform wave = new RotateTransform(0, 202, 149);
+        readonly ScaleTransform blink = new ScaleTransform(1, 1, 73, 58);
+        readonly RotateTransform tilt = new RotateTransform(0, 90, 150);
         readonly TranslateTransform look = new TranslateTransform();
 
+        internal UIElement Lids { get { return layers["eyes"]; } }
+        internal Canvas Glasses { get { return layers["glasses"]; } }
+        internal Point EyeCenter { get { return new Point(54,58); } }
         internal Character()
         {
             using (Stream stream = typeof(Character).Assembly.GetManifestResourceStream("xiaopi.svg"))
@@ -31,9 +34,9 @@ namespace DotDesk
             }
             var face = new TransformGroup();
             face.Children.Add(blink);
-            face.Children.Add(look);
+            layers["glasses"].RenderTransform = look;
             layers["eyes"].RenderTransform = face;
-            layers["wave"].RenderTransform = wave;
+            layers["body"].RenderTransform = tilt;
         }
 
         static double Number(XElement el, string name, double fallback = 0)
@@ -126,8 +129,8 @@ namespace DotDesk
         internal void Greet()
         {
             if (!SystemParameters.ClientAreaAnimation) return;
-            wave.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(0, 13,
-                TimeSpan.FromMilliseconds(155)) { AutoReverse = true, RepeatBehavior = new RepeatBehavior(2),
+            tilt.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(0, -3,
+                TimeSpan.FromMilliseconds(230)) { AutoReverse = true, RepeatBehavior = new RepeatBehavior(2),
                     EasingFunction = new SineEase(), FillBehavior = FillBehavior.Stop });
         }
 

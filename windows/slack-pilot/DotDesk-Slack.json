@@ -1,0 +1,16 @@
+{
+  "display_information": {
+    "name": "DotDesk Private Pilot",
+    "description": "Local desktop UI for a single existing direct message. Only posts after user action."
+  },
+  "oauth_config": {
+    "redirect_urls": ["http://localhost:53682/dotdesk/callback"],
+    "scopes": { "user": ["chat:write", "im:write", "im:history"] },
+    "pkce_enabled": true
+  },
+  "settings": {
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": true
+  }
+}
