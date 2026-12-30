@@ -174,7 +174,7 @@
       "rows": [
         {
           "updated": "2026-12-30",
-          "proof": "https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1",
+          "proof": "REL-WIN-0.14.1",
           "id": "windows/v0.14.1",
           "title": "Windows x64 0.14.1",
           "status": "已发布",

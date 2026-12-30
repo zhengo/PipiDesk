@@ -62,8 +62,9 @@ readTable("releases", "RELEASE.md", "平台与版本", 5, c => {
   const match = c[4].match(/\[(windows\/v(\d+\.\d+\.\d+)) /);
   assert(match && c[0].includes(match[2]) && c[4].includes("/releases/tag/" + match[1] + ")"));
   const date = c[0].match(/\d{4}-\d{2}-\d{2}/);
-  const proof = "https://github.com/zhengo/PipiDesk/releases/tag/" + match[1];
-  assert(date && c[4].includes("(" + proof + ")"));
+  const proof = "REL-WIN-" + match[2];
+  assert(date && c[0].endsWith(" · " + proof) && proof.length <= 64);
+  assert(c[4].includes("(https://github.com/zhengo/PipiDesk/releases/tag/" + match[1] + ")"));
   return {updated: date[0], proof, id: match[1], title: "Windows x64 " + match[2], status: "已发布",
     platforms: ["Windows"], actual: match[2]};
 });

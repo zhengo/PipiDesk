@@ -19,7 +19,7 @@
 
 | 平台与版本 | 源码提交 | 实际交付与关联编号 | 验收结论 | 授权发布入口 |
 | --- | --- | --- | --- | --- |
-| Windows x64 0.14.1，未签名，2026-12-30 | `c8c95a1` | F-001 智能体及计费提示、F-002 原伙伴试验、F-003 仅状态说明、F-004 关于页、F-005 安装器与 ZIP、F-006 聊天窗按需加载 | Windows 11 x64 离线与隔离安装检查通过，B-001、B-002、B-003 仍待核查 | [windows/v0.14.1 安装包与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
+| Windows x64 0.14.1，未签名，2026-12-30 · REL-WIN-0.14.1 | `c8c95a1` | F-001 智能体及计费提示、F-002 原伙伴试验、F-003 仅状态说明、F-004 关于页、F-005 安装器与 ZIP、F-006 聊天窗按需加载 | Windows 11 x64 离线与隔离安装检查通过，B-001、B-002、B-003 仍待核查 | [windows/v0.14.1 安装包与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
 
 **0.14.1 本机发布验收摘要**
 
