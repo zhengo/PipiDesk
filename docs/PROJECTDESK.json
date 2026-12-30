@@ -81,6 +81,19 @@
           ]
         },
         {
+          "id": "F-009",
+          "title": "按延后次数和节日变化的本地关怀提醒",
+          "status": "待验收",
+          "platforms": [
+            "Windows"
+          ],
+          "checks": {
+            "Windows": "待验"
+          },
+          "planned": "0.15.1",
+          "actual": "0.15.1"
+        },
+        {
           "id": "F-008",
           "title": "六项健康习惯与工作强度双视图",
           "status": "待验收",
@@ -164,6 +177,10 @@
           "title": "优先介绍离线陪伴，聊天按需接入"
         },
         {
+          "id": "D-008",
+          "title": "按本机日期和当日延后数轮换短句"
+        },
+        {
           "id": "D-007",
           "title": "按主动回应计算完成率，保留旧日报"
         }
@@ -172,6 +189,17 @@
     "releases": {
       "path": "docs/RELEASE.md",
       "rows": [
+        {
+          "updated": "2026-12-30",
+          "proof": "REL-WIN-0.15.0",
+          "id": "windows/v0.15.0",
+          "title": "Windows x64 0.15.0",
+          "status": "已发布",
+          "platforms": [
+            "Windows"
+          ],
+          "actual": "0.15.0"
+        },
         {
           "updated": "2026-12-30",
           "proof": "REL-WIN-0.14.1",

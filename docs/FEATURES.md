@@ -13,4 +13,5 @@
 | F-005 | 用户要求通过公开安装包简化安装 | Windows | 待核实 | Windows 维护者 | Windows 10 22H2 和 11 在干净账户安装、启动、升级、回退及卸载，检查快捷方式和用户数据保留 | 待验收 | 待核实 | 0.14.1 在 Windows 11 隔离安装通过，干净账户、实机升级回退及 Windows 10 待验 | [安装验收](../windows/installer/README.md) · [发布记录](RELEASE.md) |
 | F-006 | 用户要求收起聊天窗后降低内存并检查长时间增长 | Windows | 待核实 | Windows 维护者 | 对比反复开关和长时间驻留的工作集、私有内存趋势，收起后工作集目标 50 MiB 以内，采样时长与判定窗口待核实 | 待验收 | 待核实 | 0.14.1 仅有短测，长期稳定性待验，见 B-003 | [启动检查](../windows/slack-pilot/tests/Launch.cs) · [长测入口](../windows/slack-pilot/tests/Soak.cs) |
 | F-007 | 用户要求单仓多端，预留 macOS 路线 | macOS | Windows 首发后评估 | 待核实 | 确认本端范围，在 Mac 独立构建并按接入清单验收，单独记录版本和分发状态 | 已登记 | 待核实 | 只有接入计划，未开发、未构建、未验收 | [macOS 清单](../macos/README.md) |
+| F-009 | 用户希望小皮按延后次数温暖回应并送上节日问候 | Windows | 待核实 | Windows 维护者 | 当天第 1、3、5 次分档，同次序反馈连续 365 天整句不重，节日有问候，跨日重计，关闭记录不落盘 | 待验收 | 0.15.1 | 0.15.1 模拟日期和隔离窗口检查，日常体验待验 | [气泡](screens/snooze5.png) · [测试](../windows/slack-pilot/tests/DayTest.cs) |
 | F-008 | 用户希望用默认健康习惯和可切换的工作强度提醒自己休息 | Windows | 待核实 | Windows 维护者 | 区分完成率与累计时间，六项活动独立统计，周、月、年和 PNG 一致，旧周无明细按天显示，记录可清除 | 待验收 | 0.15.0 | 0.15.0 隔离窗口、样例、旧数据与导出测试通过，实际使用感受待验 | [说明](RHYTHM.md) · [示例](screens/week.png) · [测试](../windows/slack-pilot/tests/DayTest.cs) |

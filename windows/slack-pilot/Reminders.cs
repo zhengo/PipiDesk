@@ -95,6 +95,7 @@ namespace DotDesk.Pilot
         Reminders reminders=new Reminders();
         readonly DispatcherTimer endNotice=new DispatcherTimer{Interval=TimeSpan.FromSeconds(22)};
         internal ReminderWindow Notice;
+        DateTime greeted;
         string currentReminder;
         DateTime focusEnd,temporary;
         volatile bool locked;
@@ -163,12 +164,22 @@ namespace DotDesk.Pilot
             if(!IsVisible || ended)return;
             if(Notice==null)Notice=new ReminderWindow(delegate(int minutes){
                 HideReminder();
-                rhythm.Respond(DateTime.Now,currentReminder,minutes);
+                var now=DateTime.Now;
+                rhythm.Respond(now,currentReminder,minutes);
                 if(minutes==0){if(Routine.Track)Earn(true);Motion.Reaction("♥");}
-                else if(minutes>0)reminders.Later(DateTime.Now,minutes,currentReminder);
+                else if(minutes>0){
+                    reminders.Later(now,minutes,currentReminder);
+                    if(!currentReminder.Contains("临时提醒"))
+                        hint.Snooze(Handle,ReminderVoice.AfterDelay(now,rhythm.Delays(now)),minutes,Prefs.OnTop);
+                }
             });
             hint.Dismiss();currentReminder=message;
-            Notice.Open(Handle,Routine.Name,rhythm.Phrase(message,reminders.Snoozed),Prefs.OnTop);
+            string words=rhythm.Phrase(message,reminders.Snoozed);
+            if(!message.Contains("临时提醒") && !reminders.Snoozed && greeted!=DateTime.Today){
+                words=ReminderVoice.First(DateTime.Today,message);
+                greeted=DateTime.Today;
+            }
+            Notice.Open(Handle,Routine.Name,words,Prefs.OnTop);
             endNotice.Stop();endNotice.Start();
             Motion.Reaction(message.Contains("喝水")?"☕":"♪");
         }

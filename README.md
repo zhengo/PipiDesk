@@ -8,7 +8,7 @@ PipiDesk 是一只免费开源的 Windows 桌宠。装好就能用，无需登�
 
 [下载 Windows 版](https://github.com/zhengo/PipiDesk/releases/latest)　·　[安装与卸载](windows/installer/README.md)　·　[连接智能体和费用说明](docs/PARTNERS.md)　·　[隐私](PRIVACY.md)　·　[MIT](LICENSE)
 
-**Windows 10 22H2 / 11 x64 · .NET Framework 4.8 · 0.15.0 · 合璧出品**
+**Windows 10 22H2 / 11 x64 · .NET Framework 4.8 · 0.15.1 · 合璧出品**
 
 ## 不接 AI，能做什么？
 
@@ -16,6 +16,14 @@ PipiDesk 是一只免费开源的 Windows 桌宠。装好就能用，无需登�
 | --- | --- | --- |
 | <img src="docs/screens/day.png" width="248" alt="设置工作日和午休"> | <img src="docs/screens/water.png" width="248" alt="喝水提醒和延后选项"> | <img src="docs/screens/myweek.png" width="248" alt="按小时查看节奏示例"> |
 | 自定工作日、午休和下班时间。临时加班只改当天。空下来可以摸摸头、喂块饼干。 | 喝水、走动、伸展和远眺都能单独设置。忙时延后或跳过，开专注模式就暂停提醒。 | 打开「设置 → 我的」，先看示例。想记录自己的节奏，再开启本机记录。 |
+
+### 「今天都延后 5 次啦。」
+
+<img src="docs/screens/snooze5.png" width="300" alt="第五次延后时的本地关心气泡">
+
+选「+10 分」，小皮先给你留点时间。今天第 3 次起，它会多关心一句。到了第 5 次，小三角开始撒娇，提醒时间仍由你决定。
+
+每天第一条常规提醒会换个问候，中秋还会惦记你有没有空赏月。同样是当天第 5 次延后，连续 365 天整句不同。小皮在本机搭配短句，短语会复用，无需 AI。不开记录时，退出就忘记本次运行里的延后次数。
 
 ### 给自己留点休息时间
 
@@ -35,7 +43,7 @@ PipiDesk 是一只免费开源的 Windows 桌宠。装好就能用，无需登�
 
 ## 从第一次见面开始
 
-1. 在 [GitHub Releases](https://github.com/zhengo/PipiDesk/releases) 选择文件名以 `-setup.exe` 结尾的安装包，或下载 Windows x64 ZIP，解压后运行 `PipiDesk.exe`。程序未签名，请先比对同页 SHA-256。GitHub 的 Source code 是源码包。
+1. 在 [GitHub Releases](https://github.com/zhengo/PipiDesk/releases) 选择文件名以 `-setup.exe` 结尾的安装包。程序未签名，请先比对同页 SHA-256。GitHub 的 Source code 是源码包。
 2. 右键小皮 → 设置，给它起名，设置工作日、午休和下班时间。**无需登录就能用陪伴、作息和本地提醒。** 默认不开机启动。
 3. 想聊天时，再从「智能体中心」添加自己的连接。各平台的权限、额度和账单独立，请阅读[计费说明](docs/PARTNERS.md)。个人订阅不一定抵扣 API 用量。
 
@@ -51,7 +59,7 @@ PipiDesk 是一只免费开源的 Windows 桌宠。装好就能用，无需登�
 
 | 平台 | 状态 |
 | --- | --- |
-| Windows x64 桌宠 | 正式版 0.15.0，安装包和免安装 ZIP |
+| Windows x64 桌宠 | 正式版 0.15.1，仅提供安装器，SHA-256 见发布说明 |
 | Windows 聊天连接 | 可选试验功能，需自行配置授权。WorkBuddy 尚未接入 |
 | macOS | 待开发，[接入清单](macos/README.md) |
 

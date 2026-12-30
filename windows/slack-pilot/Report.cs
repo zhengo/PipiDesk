@@ -115,7 +115,12 @@ namespace DotDesk.Pilot
         SortedDictionary<DateTime,DayRow> days;
         internal DayRow Today;
         internal int Run;
-        DateTime day,last,saved;
+        DateTime day,last,saved,sessionDate;
+        int sessionDelays;
+        internal int Delays(DateTime now){
+            if(!Enabled)return sessionDate==now.Date?sessionDelays:0;
+            Select(now);return Today.Later;
+        }
         double fraction;
         bool dirty,choicesDirty;
         internal bool Enabled,Failed;
@@ -123,7 +128,7 @@ namespace DotDesk.Pilot
         internal void Enable(bool on){
             if(on==Enabled)return;
             Flush();
-            Enabled=on;last=day=DateTime.MinValue;Run=0;fraction=0;Today=null;dirty=choicesDirty=false;days=null;
+            sessionDelays=0;Enabled=on;last=day=DateTime.MinValue;Run=0;fraction=0;Today=null;dirty=choicesDirty=false;days=null;
             if(!on)return;
             try{days=store==null?new SortedDictionary<DateTime,DayRow>():store.History();Failed=false;}
             catch{Failed=true;Enabled=false;}
@@ -133,7 +138,7 @@ namespace DotDesk.Pilot
             try{store.Store(days);if(choicesDirty){store.StoreChoices(days);choicesDirty=false;}saved=last;dirty=false;Failed=false;}catch{Failed=true;}
         }
         internal void Clear(){
-            Enable(false);
+            sessionDelays=0;Enable(false);
             try{if(store!=null)store.EraseHistory();Failed=false;}catch{Failed=true;}
         }
         void Select(DateTime now){
@@ -164,7 +169,14 @@ namespace DotDesk.Pilot
             if((now-saved).TotalSeconds>=60)Flush();
         }
         internal void Respond(DateTime now,string message,int choice){
-            if(!Enabled || message.Contains("临时提醒"))return;
+            if(message.Contains("临时提醒"))return;
+            if(!Enabled){
+                if(choice>0){
+                    if(sessionDate!=now.Date){sessionDate=now.Date;sessionDelays=0;}
+                    sessionDelays++;
+                }
+                return;
+            }
             Select(now);Touch();
             bool rest=message.Contains("走走") || message.Contains("远处") || message.Contains("伸展") || message.Contains("下午茶") || message.Contains("放松手腕");
             if(choice==0 || choice==-1){Today.RecordChoice(now.Hour,choice==0);choicesDirty=true;}
@@ -180,7 +192,7 @@ namespace DotDesk.Pilot
         }
         internal string Phrase(string message,bool snoozed){
             if(message.Contains("临时提醒"))return message;
-            if(snoozed)return "刚才约好的时间到了，"+message+"吧。";
+            if(snoozed){var now=DateTime.Now;return ReminderVoice.Return(message,now,Delays(now));}
             int round=Run/1500;
             if(Enabled && Today!=null && message!="喝水"){
                 if(Today.Streak>=2)return (Today.Streak%2==0?"忙完手上这步，":"方便的时候，")+message+"就好。";

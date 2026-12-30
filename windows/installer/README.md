@@ -1,6 +1,6 @@
 # Windows 安装与卸载
 
-Windows 10/11 x64，.NET Framework 4.8。本版未签名，Windows 可能提示来源未知。请仅从 [GitHub Releases](https://github.com/zhengo/PipiDesk/releases) 获取程序。请先退出其他版本，核对 SHA-256，运行 `PipiDesk-0.15.0-windows-x64-setup.exe`，确认后安装并启动。使用当前用户权限，程序位于 `%LOCALAPPDATA%\Programs\PipiDesk\0.15.0`，在开始菜单搜索 PipiDesk。默认不开机启动。沿用同一用户此前的设置与授权，使用前请核对。
+Windows 10/11 x64，.NET Framework 4.8。本版未签名，Windows 可能提示来源未知。请仅从 [GitHub Releases](https://github.com/zhengo/PipiDesk/releases) 获取程序。请先退出其他版本，核对 SHA-256，运行 `PipiDesk-0.15.1-windows-x64-setup.exe`，确认后安装并启动。使用当前用户权限，程序位于 `%LOCALAPPDATA%\Programs\PipiDesk\0.15.1`，在开始菜单搜索 PipiDesk。默认不开机启动。沿用同一用户此前的设置与授权，使用前请核对。
 
 - 右键玩偶进入「设置」。常规页可以改昵称、快捷键、发送方式和显示大小。作息页编辑工作日和时间，右键指定「今天加班」。提醒页填 0 可关闭单项间隔，下午茶留空可关闭。陪伴页设置装扮或散步。「我的」页可选开启[工作节奏记录](../../docs/RHYTHM.md)，默认关闭。
 - 右键进入[智能体中心](../../docs/PARTNERS.md)，可添加订阅、扣子、阿里百炼或按量模型。核对费用后再发送。移除本机连接后，需在对应平台撤销授权或密钥。

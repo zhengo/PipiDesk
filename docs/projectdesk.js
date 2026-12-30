@@ -5,6 +5,8 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const sources = {};
 const labels = {
+  "F-009": "按延后次数和节日变化的本地关怀提醒",
+  "D-008": "按本机日期和当日延后数轮换短句",
   "F-008": "六项健康习惯与工作强度双视图",
   "B-004": "热力图格子宽高不一致",
   "D-007": "按主动回应计算完成率，保留旧日报",

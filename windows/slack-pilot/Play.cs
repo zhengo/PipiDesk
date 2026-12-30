@@ -16,7 +16,10 @@ namespace DotDesk.Pilot
         internal static readonly string[] Outfits={"节日自动","常服","元旦皇冠","春节围巾","端午粽叶","中秋兔耳","圣诞帽","星星发卡"};
         internal int Dress(DateTime d)
         {
-            if(Costume!=0)return Costume;
+            return Costume!=0?Costume:Festival(d);
+        }
+        internal static int Festival(DateTime d)
+        {
             if(d.Month==1 && d.Day==1)return 2;
             if(d.Month==12 && d.Day==25)return 6;
             var cal=new ChineseLunisolarCalendar();

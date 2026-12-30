@@ -44,6 +44,27 @@ internal static class DayTest
         var path=System.IO.Path.Combine("test-"+Guid.NewGuid().ToString("N"),"report");
         var store=new Profile(path);
         var rhythm=new Rhythm(store);
+        var firsts=new System.Collections.Generic.HashSet<string>();
+        for(int date=0;date<366;date++){
+            var when=new DateTime(2028,1,1).AddDays(date);
+            Program.Check(firsts.Add(ReminderVoice.First(when,"喝水")),"first greeting includes leap day");
+        }
+        foreach(int milestone in new[]{1,2,3,4,5,6,10}){
+            var unique=new System.Collections.Generic.HashSet<string>();
+            for(int index=0;index<403;index++){
+                string line=ReminderVoice.AfterDelay(new DateTime(2027,12,1).AddDays(index),milestone);
+                Program.Check(unique.Add(line) && line.Length<58 && (milestone<5 || line.Contains(milestone+" 次啦")),"annual rotation");
+            }
+        }
+        Program.Check(ReminderVoice.Occasion(new DateTime(2024,9,17)).Contains("中秋") &&
+            ReminderVoice.Occasion(new DateTime(2024,2,10)).Contains("过年") &&
+            ReminderVoice.Occasion(new DateTime(2024,6,10)).Contains("端午") &&
+            ReminderVoice.Occasion(new DateTime(2024,12,31)).Contains("辛苦") &&
+            ReminderVoice.Occasion(day)=="","festive greetings");
+        foreach(int n in new[]{5,10,30,5,10})rhythm.Respond(day,"喝水、起来走走",n);
+        rhythm.Respond(day,"临时提醒",10);rhythm.Respond(day,"喝水",-2);rhythm.Respond(day,"喝水",0);
+        Program.Check(rhythm.Delays(day)==5 && rhythm.Delays(day.AddDays(1))==0 && new Rhythm(store).Delays(day)==0,"session without tracking");
+        rhythm.Clear();Program.Check(rhythm.Delays(day)==0,"clear session");
         rhythm.Tick(day,true,false);rhythm.Respond(day,"起来走走",-1);
         Program.Check(!new Habits().Track && !System.IO.Directory.Exists(path),"no tracking by default");
         rhythm.Enable(true);
@@ -70,6 +91,9 @@ internal static class DayTest
         Program.Check(rhythm.Run==0,"pause");
         rhythm.Tick(end.AddDays(1),true,false);Program.Check(rhythm.Today.Skip==0,"next day reset");
         rhythm.Enable(false);rhythm.Respond(end,"起来走走",-1);
+        var resumed=new Rhythm(store);resumed.Enable(true);
+        Program.Check(resumed.Delays(day)==1 && resumed.Delays(day.AddDays(1))==0,"saved delays");
+        Console.WriteLine("PASS - 366 daily greetings, 7 snooze milestones x 403 days, holidays, tracking off and restart.");
         var rows=store.History();
         foreach(int mode in new[]{0,1,2}){
             var d=new Digest(rows,day,mode);

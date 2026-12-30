@@ -95,9 +95,35 @@ namespace DotDesk.Pilot
         internal Tip(){timer.Tick+=delegate{Dismiss();};}
         internal void Dismiss(){timer.Stop();if(panel!=null)panel.Hide();}
         public void Dispose(){Dismiss();if(panel!=null)panel.Dispose();}
+        internal Surface Feedback{get{return panel;}}
+        internal void Snooze(IntPtr pet,string text,int minutes,bool top){
+            Dismiss();
+            if(panel==null)panel=new Surface(true);
+            panel.Topmost=top;
+            const int w=300;
+            using(var label=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
+            using(var body=new Font("Microsoft YaHei UI",15,FontStyle.Bold,GraphicsUnit.Pixel))
+            using(var gold=new SolidBrush(Color.FromArgb(255,236,172)))
+            using(var center=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center}){
+                for(int pass=0;pass<2;pass++){
+                    int h=60+23*((text.Length+15)/16);
+                    var g=panel.Begin(w,h);
+                    Round(g,Brushes.Wheat,0,0,w,h,17);Round(g,Brushes.FloralWhite,1,1,w-2,h-2,16);
+                    g.DrawString("本地提醒",label,Brushes.Sienna,14,14);
+                    Round(g,gold,166,10,120,24,11);
+                    g.DrawString(minutes+" 分钟后再提醒",label,Brushes.SaddleBrown,new RectangleF(166,10,120,24),center);
+                    g.DrawString(text,body,Brushes.Black,new RectangleF(14,43,w-28,h-49));
+                    panel.Present();
+                    Desktop.Move(panel.Handle,Desktop.Beside(Desktop.Rect(pet),Desktop.Rect(panel.Handle).Size,Forms.Screen.FromHandle(pet).WorkingArea));
+                }
+                panel.Reveal();
+            }
+            timer.Interval=TimeSpan.FromSeconds(6);timer.Start();
+        }
         internal void Tell(IntPtr pet,string text,int ms){
             Dismiss();
-            if(panel==null)panel=new Surface(true){Topmost=true};
+            if(panel==null)panel=new Surface(true);
+            panel.Topmost=true;
             using(var font=new Font("Microsoft YaHei UI",13,GraphicsUnit.Pixel))
             using(var label=new Font("Microsoft YaHei UI",11,FontStyle.Bold,GraphicsUnit.Pixel)){
                 int w=91+Forms.TextRenderer.MeasureText(text,font).Width;
@@ -140,7 +166,7 @@ namespace DotDesk.Pilot
             Reveal();
         }
         void Paint(){
-            height=message.Length>32?166:message.Length>16?144:120;
+            height=message.Length>48?192:message.Length>32?166:message.Length>16?144:120;
             var g=Begin(Width,height);
             using(var label=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
             using(var body=new Font("Microsoft YaHei UI",15,FontStyle.Bold,GraphicsUnit.Pixel))

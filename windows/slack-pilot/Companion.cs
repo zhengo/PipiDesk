@@ -13,8 +13,8 @@ using Point = System.Drawing.Point;
 using Forms = System.Windows.Forms;
 
 [assembly: AssemblyTitle("PipiDesk")]
-[assembly: AssemblyVersion("0.15.0.0")]
-[assembly: AssemblyInformationalVersion("0.15.0")]
+[assembly: AssemblyVersion("0.15.1.0")]
+[assembly: AssemblyInformationalVersion("0.15.1")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: InternalsVisibleTo("Pilot.Tests")]
 
@@ -24,7 +24,7 @@ namespace DotDesk.Pilot
     {
         readonly Gesture drag=new Gesture();
 
-        readonly Tip hint=new Tip();
+        internal readonly Tip hint=new Tip();
         readonly DispatcherTimer blink=new DispatcherTimer();
         PetMenu backing;
         internal PetMenu menu {get{if(backing==null){backing=new PetMenu();BuildMenu();}return backing;}}

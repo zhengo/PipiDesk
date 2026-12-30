@@ -78,3 +78,15 @@ $("clocks").onclick=e=>{if(e.target.dataset.hours){hours=Number(e.target.dataset
 $("modes").onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;build()}};
 $("reset").onclick=()=>{mode="normal";times={...demo};hours=24;$("name").value="小皮";scene="day";override=false;showScene();build()};
 build();showScene();
+
+const originalCare=$("careMessage").textContent;
+let delays=0;
+$("careButtons").onclick=e=>{
+  if(e.target.dataset.mins===undefined)return;
+  const minutes=Number(e.target.dataset.mins);
+  if(!minutes){delays=0;$("careMessage").textContent=originalCare;return}
+  delays++;
+  const tender=["听见啦。你忙这一阵，我负责惦记你。","小闹钟收到啦。我在桌角等你。","忙到这里，辛苦啦。先偷偷伸个懒腰？","轻轻拍拍你的肩。给眼睛换个焦点吧。"];
+  const playful=["我悄悄探个头。事情可以等等，陪我歇一会儿嘛。","让我撒个娇嘛。我想和你一起看看窗外。","我在这儿挥挥手。小领结松开啦，一起松口气吧。"];
+  $("careMessage").textContent="今天延后 "+delays+" 次 · "+minutes+" 分钟后再提醒　"+(tender[delays-1]||playful[(delays-5)%playful.length]);
+};

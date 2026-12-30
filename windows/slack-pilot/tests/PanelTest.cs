@@ -157,10 +157,19 @@ class WindowTests {
                 Program.Check(pet.Notice.IsVisible && (GetWindowLong(pet.Notice.Handle,-20)&0x80)!=0,"notice");
                 pet.Notice.Snapshot("water.png",false);
                 int m=(int)DotDesk.Desktop.GetDpiForWindow(pet.Notice.Handle);
-                var done=new IntPtr(((95*m/96)<<16)|(30*m/96));
+                var done=new IntPtr(((DotDesk.Desktop.Rect(pet.Notice.Handle).Height-27*m/96)<<16)|(30*m/96));
                 SendMessage(pet.Notice.Handle,0x201,new IntPtr(1),done);
                 SendMessage(pet.Notice.Handle,0x202,IntPtr.Zero,done);
                 Program.Check(!pet.Notice.IsVisible,"native reminder response");
+                for(int nth=1;nth<=5;nth++){
+                    pet.ShowReminder("喝水");
+                    var point=new IntPtr(((DotDesk.Desktop.Rect(pet.Notice.Handle).Height-27*m/96)<<16)|(149*m/96));
+                    SendMessage(pet.Notice.Handle,0x201,new IntPtr(1),point);
+                    SendMessage(pet.Notice.Handle,0x202,IntPtr.Zero,point);
+                    Program.Check(!pet.Notice.IsVisible && pet.hint.Feedback.IsVisible,"snooze feedback");
+                    if(nth==5)pet.hint.Feedback.Snapshot("snooze5.png",false);
+                }
+                pet.hint.Dismiss();
                 for(int i=2;i<=7;i++){pet.DressUp(i);pet.Snapshot("dress"+i+".png",true);}
                 pet.CheckDay();
                 Program.Check(storage.LoadAlbum().Done==1,"saved progress");

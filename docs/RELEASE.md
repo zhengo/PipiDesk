@@ -2,11 +2,16 @@
 
 | 平台 | 版本 | 状态 | 分发 |
 | --- | --- | --- | --- |
-| Windows x64 桌宠 | 0.15.0 | 未签名 | [正式版下载与 SHA-256](https://github.com/zhengo/PipiDesk/releases/latest) |
+| Windows x64 桌宠 | 0.15.1 | 未签名 | [正式版下载与 SHA-256](https://github.com/zhengo/PipiDesk/releases/latest) |
 | Windows x64 智能体版 | 0.14.1 | 历史正式版，未签名 | [旧版下载与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
 | Windows x64 | 0.1.0-preview.1 | 本地预览，未签名 | 免安装 ZIP，未上传 |
 | macOS | 未定 | 待开发、未验收 | 无 |
 | GitHub | [zhengo/PipiDesk](https://github.com/zhengo/PipiDesk) | MIT | 按平台和版本独立标记 |
+
+## 0.15.1 变更
+
+- F-009 首条常规提醒带上当天问候，延后反馈随次数改变。点击延后不计完成或跳过。默认只在内存统计，开启本机记录后复用日报。
+- 本版仅上传 Windows 安装器，SHA-256 列在发布说明。0.15.0 的安装器与便携包保留，可退出新版后回退。
 
 ## 0.15.0 变更
 
@@ -19,6 +24,7 @@
 
 | 平台与版本 | 源码提交 | 实际交付与关联编号 | 验收结论 | 授权发布入口 |
 | --- | --- | --- | --- | --- |
+| Windows x64 0.15.0，未签名，2026-12-30 · REL-WIN-0.15.0 | `cfcceb4` | F-008 双视图、B-004 正方形热力图 | Windows 11 x64 离线视图、旧数据、隔离安装、启动及回下载校验通过，真实体验待验 | [windows/v0.15.0 安装包与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.15.0) |
 | Windows x64 0.14.1，未签名，2026-12-30 · REL-WIN-0.14.1 | `c8c95a1` | F-001 智能体及计费提示、F-002 原伙伴试验、F-003 仅状态说明、F-004 关于页、F-005 安装器与 ZIP、F-006 聊天窗按需加载 | Windows 11 x64 离线与隔离安装检查通过，B-001、B-002、B-003 仍待核查 | [windows/v0.14.1 安装包与 SHA-256](https://github.com/zhengo/PipiDesk/releases/tag/windows/v0.14.1) |
 
 **0.14.1 本机发布验收摘要**
