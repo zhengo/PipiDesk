@@ -2,11 +2,24 @@
 
 # PipiDesk｜桌面小皮
 
-**跟你一起上班，陪你按时休息。** 桌面小皮是一只可以随手拖到屏幕角落的 Windows 桌宠。摸摸头、喂块饼干，或按 **Alt + Shift + X** 唤出对话框。连接自己的智能体后，回复会出现在小皮身边。
+**不接 AI，小皮也陪你上班。**
+
+PipiDesk 是一只免费开源的 Windows 桌宠。装好就能用，无需登录。即使断网，小皮也会按你的作息提醒你喝水、起来走走，午休时安静下来，下班就打起盹。
 
 [下载 Windows 版](https://github.com/zhengo/PipiDesk/releases/latest)　·　[安装与卸载](windows/installer/README.md)　·　[连接智能体和费用说明](docs/PARTNERS.md)　·　[隐私](PRIVACY.md)　·　[MIT](LICENSE)
 
 **Windows 10 22H2 / 11 x64 · .NET Framework 4.8 · 0.14.1 · 合璧出品**
+
+## 不接 AI，能做什么？
+
+| 陪你过一天 | 提醒你歇一歇 | 看看这一周 |
+| --- | --- | --- |
+| <img src="docs/screens/day.png" width="248" alt="设置工作日和午休"> | <img src="docs/screens/water.png" width="248" alt="喝水提醒和延后选项"> | <img src="docs/screens/myweek.png" width="248" alt="按小时查看节奏示例"> |
+| 自定工作日、午休和下班时间。临时加班只改当天。空下来可以摸摸头、喂块饼干。 | 喝水、走动、伸展和远眺都能单独设置。忙时延后或跳过，开专注模式就暂停提醒。 | 在「设置 → 我的」自愿开启记录。周报按小时，月报和年报按天，还能导出 PNG 分享图。 |
+
+**节奏记录默认关闭。** 开启后，统计和报告在本机处理，随时可以停记或清除。热力图颜色越深，表示累计计时越长。分享前可预览，图片由你手动保存和发送。[了解计时方式](docs/RHYTHM.md) · [周报示例](docs/screens/week.png) · [年度热力图](docs/screens/myyear.png)
+
+**想聊天，再接 AI。** 聊天是可选的试验功能，需要联网并自行配置授权。连接后按 **Alt + Shift + X** 打开输入框，收到的回复会显示在小皮身边。消息会发给所选平台，第三方可能另行收费。离线时可以收到本地提醒，不能生成 AI 回复。[智能体中心示例](docs/screens/agents.png) · [授权和费用说明](docs/PARTNERS.md)
 
 ## 从第一次见面开始
 
@@ -22,14 +35,7 @@
 <img src="docs/screens/small.png" width="104" alt="一起下班">
 </p>
 
-## 小皮的一天
-
-| 随手聊两句 | 忙起来也记得休息 | 看看这一周 |
-| --- | --- | --- |
-| <img src="docs/screens/agents.png" width="248" alt="智能体中心"> | <img src="docs/screens/day.png" width="248" alt="设置工作日和午休"> | <img src="docs/screens/myweek.png" width="248" alt="按小时查看节奏示例"> |
-| 单击打开，再点收起。每位伙伴单独保留本次运行的草稿和回复。 | 午休、下班、临时加班跟随你的时间。喝水、走动提醒可完成、延后或跳过。 | 统计默认关闭。自愿开启后，周报按小时，月报和年报按天。可导出精简分享图。 |
-
-以上均为程序在隔离环境中生成的示例图。深色只表示累计计时更长。[查看完整周报示例](docs/screens/week.png) · [年度热力图](docs/screens/myyear.png) · [提醒示例](docs/screens/water.png)
+以上均为程序在隔离环境中生成的示例图。
 
 | 平台 | 状态 |
 | --- | --- |
