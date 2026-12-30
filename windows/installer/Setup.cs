@@ -12,7 +12,11 @@ internal static class Setup
     const string Label="PipiDesk · 0.15.1";
     const string Login="DotDesk / Desktop companion - start at sign-in";
     static string folder,shortcut,startup,exe;
-    static byte[] data;
+    static byte[] data,license;
+    static string Notice {get{return Path.Combine(folder,"LICENSE.txt");}}
+    static bool OriginalNotice(){
+        return File.Exists(Notice) && new FileInfo(Notice).Length==license.Length && File.ReadAllBytes(Notice).SequenceEqual(license);
+    }
     static void Paths(string programs,string menu,string boot)
     {
         folder=Path.Combine(programs,"PipiDesk","0.15.1");
@@ -45,12 +49,16 @@ internal static class Setup
     {
         if(File.Exists(shortcut) && !Link(shortcut,Label,false))throw new IOException();
         Directory.CreateDirectory(folder);
+        if(File.Exists(Notice) && !OriginalNotice())throw new IOException();
         if(!File.Exists(exe)){
             string temp=Path.Combine(folder,Guid.NewGuid().ToString("N")+".tmp");
             try{File.WriteAllBytes(temp,data);File.Move(temp,exe);}
             finally{if(File.Exists(temp))File.Delete(temp);}
         }
         if(!Match())throw new IOException();
+        if(!File.Exists(Notice)){
+            using(var file=new FileStream(Notice,FileMode.CreateNew,FileAccess.Write))file.Write(license,0,license.Length);
+        }
         if(!File.Exists(shortcut)){
             Directory.CreateDirectory(Path.GetDirectoryName(shortcut));
             Link(shortcut,Label,true);
@@ -61,6 +69,7 @@ internal static class Setup
     {
         if(!Match())throw new IOException();
         File.Delete(exe);
+        if(OriginalNotice())File.Delete(Notice);
         if(File.Exists(shortcut) && Link(shortcut,Label,false))File.Delete(shortcut);
         if(File.Exists(startup) && Link(startup,Login,false))File.Delete(startup);
         if(!Directory.EnumerateFileSystemEntries(folder).Any())Directory.Delete(folder);
@@ -70,10 +79,15 @@ internal static class Setup
         string dir=Path.Combine(Path.GetTempPath(),"DotDeskSetup-"+Guid.NewGuid().ToString("N"));
         Paths(dir,dir,dir);
         Install();Install();
+        if(!OriginalNotice())return 5;
         Link(startup,Login,true);
         Remove();
-        if(File.Exists(exe)||File.Exists(shortcut)||File.Exists(startup))return 2;
+        if(File.Exists(exe)||File.Exists(Notice)||File.Exists(shortcut)||File.Exists(startup))return 2;
         Directory.CreateDirectory(folder);
+        File.WriteAllText(Notice,"keep");
+        try{Install();return 6;}catch(IOException){}
+        if(File.Exists(exe)||File.ReadAllText(Notice)!="keep")return 7;
+        File.Delete(Notice);
         File.WriteAllText(exe,"keep");
         try{Install();return 3;}catch(IOException){}
         if(File.ReadAllText(exe)!="keep")return 4;
@@ -86,6 +100,9 @@ internal static class Setup
         try{
             using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("payload")){
                 using(var memory=new MemoryStream()){s.CopyTo(memory);data=memory.ToArray();}
+            }
+            using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("LICENSE")){
+                using(var memory=new MemoryStream()){s.CopyTo(memory);license=memory.ToArray();}
             }
             if(test)return Test();
             Paths(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs"),
